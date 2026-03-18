@@ -194,7 +194,7 @@ void TransferManager::processNext() {
         connect(currentProcess, &QProcess::readyReadStandardOutput, this, &TransferManager::onRsyncProgress);
 		
         QStringList args;
-        args << "--timeout=5" << "-e" << "ssh -o ConnectTimeout=5"
+        args << "--timeout=5" << "-e" << "ssh -o ConnectTimeout=5 -o BatchMode=yes"
 		     << "-av" << "--info=progress2" << "--no-inc-recursive"
 			 << QString("%1:%2/%3").arg(t.host).arg(t.remotePath).arg(t.fileName) << localPath;
         // 确保 process 模式能够独立捕获 standard output
@@ -231,7 +231,7 @@ void TransferManager::processNext() {
         connect(currentProcess, SIGNAL(finished(int)), this, SLOT(onUploadFinished(int)));
         
         // 使用 rsync 进行上传，支持本地复制或远程传输
-        currentProcess->start(m_rsyncCmd, {"--timeout=5", "-e", "ssh -o ConnectTimeout=5", "-av", m_currentArchiveFilePath, target});
+        currentProcess->start(m_rsyncCmd, {"--timeout=5", "-e", "ssh -o ConnectTimeout=5 -o BatchMode=yes", "-av", m_currentArchiveFilePath, target});
     }
 }
 

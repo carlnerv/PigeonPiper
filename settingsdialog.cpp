@@ -4,7 +4,7 @@
 #include <QProcess>
 #include <QComboBox>
 #include <QStandardPaths>
-// #include <QRegExp>
+#include <QSet>
 #include <QRegularExpressionValidator>
 
 SettingsDialog::SettingsDialog(const AppConfig& config, QWidget *parent) 
@@ -340,6 +340,7 @@ void SettingsDialog::onSave() {
     m_config.servers.clear();
 
     // 遍历抓取 Rules
+	QSet<QString> seenExts;
     for (int i = 0; i < rulesLayout->count(); ++i) {
         QWidget *rowWidget = rulesLayout->itemAt(i)->widget();
         if (rowWidget) {
@@ -348,36 +349,94 @@ void SettingsDialog::onSave() {
                 QString ext = edits[0]->text().trimmed();
                 QString cmd = edits[1]->text().trimmed();
                 if (!ext.isEmpty() && !cmd.isEmpty()) {
-                    m_config.rules.append({ext, cmd});
+					// 如果这个后缀名还没有被添加过，才将其加入配置
+					if (!seenExts.contains(ext)) {
+                        seenExts.insert(ext);
+						m_config.rules.append({ext, cmd});
+					}
                 }
             }
         }
     }
 
     // 遍历抓取 Servers 和 Paths
-    for (int i = 0; i < serversLayout->count(); ++i) {
+    // for (int i = 0; i < serversLayout->count(); ++i) {
+        // QGroupBox *srvBox = qobject_cast<QGroupBox*>(serversLayout->itemAt(i)->widget());
+        // if (srvBox) {
+            // ServerConfig sc;
+            // // host在第一个QWidget（顶栏）的QLineEdit中
+            // QList<QLineEdit*> srvEdits = srvBox->findChildren<QLineEdit*>();
+            // if (!srvEdits.isEmpty()) {
+                // sc.host = srvEdits.first()->text().trimmed();
+                // if (sc.host.isEmpty()) continue;
+            // }
+
+            // // 寻找Paths（跳过第一个表示host的QLineEdit）
+            // // 因为paths结构固定：labelEdit 是找到的奇数索引，pathEdit是偶数索引（排除第一个）
+            // for (int j = 1; j < srvEdits.size(); j += 2) {
+                // if (j + 1 < srvEdits.size()) {
+                    // QString label = srvEdits[j]->text().trimmed();
+                    // QString path = srvEdits[j+1]->text().trimmed();
+                    // if (!label.isEmpty() && !path.isEmpty()) {
+                        // sc.paths.append({label, path});
+                    // }
+                // }
+            // }
+            // m_config.servers.append(sc);
+        // }
+    // }
+	
+	for (int i = 0; i < serversLayout->count(); ++i) {
         QGroupBox *srvBox = qobject_cast<QGroupBox*>(serversLayout->itemAt(i)->widget());
         if (srvBox) {
-            ServerConfig sc;
-            // host在第一个QWidget（顶栏）的QLineEdit中
             QList<QLineEdit*> srvEdits = srvBox->findChildren<QLineEdit*>();
-            if (!srvEdits.isEmpty()) {
-                sc.host = srvEdits.first()->text().trimmed();
-                if (sc.host.isEmpty()) continue;
+            if (srvEdits.isEmpty()) continue;
+            
+            QString host = srvEdits.first()->text().trimmed();
+            if (host.isEmpty()) continue;
+
+            // 检查 m_config.servers 里是否已经存在这个 host
+            int serverIndex = -1;
+            for (int k = 0; k < m_config.servers.size(); ++k) {
+                if (m_config.servers[k].host == host) {
+                    serverIndex = k;
+                    break;
+                }
             }
 
-            // 寻找Paths（跳过第一个表示host的QLineEdit）
-            // 因为paths结构固定：labelEdit 是找到的奇数索引，pathEdit是偶数索引（排除第一个）
+            // 如果不存在，新建一个服务器配置项
+            if (serverIndex == -1) {
+                ServerConfig newSrv;
+                newSrv.host = host;
+                m_config.servers.append(newSrv);
+                serverIndex = m_config.servers.size() - 1;
+            }
+
+            // 遍历 Paths（srvEdits 索引 1 开始是 label，偶数索引是 path）
             for (int j = 1; j < srvEdits.size(); j += 2) {
                 if (j + 1 < srvEdits.size()) {
                     QString label = srvEdits[j]->text().trimmed();
                     QString path = srvEdits[j+1]->text().trimmed();
+                    
                     if (!label.isEmpty() && !path.isEmpty()) {
-                        sc.paths.append({label, path});
+                        // 在当前服务器的 paths 列表里进行查重
+                        bool isDuplicate = false;
+                        for (const auto& existingPath : m_config.servers[serverIndex].paths) {
+                            // 如果 Label 或者 Path 任意一个发生重复，都视为重复项
+                            // if (existingPath.label == label || existingPath.path == path) {
+							if (existingPath.label == label) {
+                                isDuplicate = true;
+                                break;
+                            }
+                        }
+                        
+                        // 只有不重复时才添加
+                        if (!isDuplicate) {
+                            m_config.servers[serverIndex].paths.append({label, path});
+                        }
                     }
                 }
             }
-            m_config.servers.append(sc);
         }
     }
 

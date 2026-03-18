@@ -14,10 +14,13 @@
 #include <QLabel>
 #include <QRadioButton>
 #include <QProcess>
+#include <QComboBox>
 #include <QSortFilterProxyModel>
 #include <QCloseEvent>
+#include <QLineEdit>
 #include "configmanager.h"
 #include "transfermanager.h"
+#include "breadcrumbbar.h"
 
 class FileSortProxyModel : public QSortFilterProxyModel {
     Q_OBJECT
@@ -122,10 +125,16 @@ private slots:
 	void showAboutDialog();
     void loadServerTree();
     void onTreeItemClicked(QTreeWidgetItem *item, int column);
+	void onServerSearchTextChanged(const QString &text);
+	void showServerContextMenu(const QPoint &pos);
+	// void toggleItemExpansion(QTreeWidgetItem* item);
+	// void onServerChanged(int index);
+	// void loadServerMenu();
+	// void onServerPathSelected(const QString& host, const QString& label, const QString& path);
     void refreshDirectory();
     void onRsyncFinished(int exitCode, QProcess::ExitStatus exitStatus);
     void onDirDoubleClicked(const QModelIndex &index);
-    void updateBreadcrumbs();
+    // void updateBreadcrumbs();
     void addToDownloadTasks();
     void refreshTaskUi();
 
@@ -140,7 +149,8 @@ private:
 
     AppConfig m_config;
     TransferManager* m_transferMgr;
-	QString m_rsyncCmd = "rsync";
+	// QString m_rsyncCmd = "rsync";
+	QString m_rsyncCmd;
 	
 	QString formatSize(qint64 bytes); // 增加人类可读大小转换函数
     FileSortProxyModel *fileSortModel; // 新增排序模型
@@ -148,11 +158,16 @@ private:
     // UI Elements
 	QSplitter *browseSplitter;
     QTreeWidget *serverTree;
+	QLineEdit *serverSearchEdit;
+	// QComboBox *serverComboBox; // 修改：下拉框
+	// QPushButton *serverMenuBtn;
+    BreadcrumbBar *m_breadcrumb; // 修改：自定义面包屑控件
     QTreeView *fileTreeView;
     QStandardItemModel *fileModel;
-    QWidget *breadcrumbWidget;
-    QHBoxLayout *breadcrumbLayout;
+    // QWidget *breadcrumbWidget;
+    // QHBoxLayout *breadcrumbLayout;
     QLabel *activityIndicator;
+	QLabel *currentServerLabel;
     
     QTableView *taskView;
     QStandardItemModel *taskModel;

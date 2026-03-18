@@ -7,8 +7,8 @@
 #include <QApplication>
 #include <QMessageBox>
 #include <QLocale>
-// #include <QRegExp>
 #include <QRegularExpression>
+#include <QDir>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), m_transferMgr(new TransferManager(this)) {
     m_config = ConfigManager::loadConfig();
@@ -16,6 +16,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), m_transferMgr(new
     createMenus();
 	checkRsyncVersion();
     loadServerTree();
+	// loadServerMenu();
+	
+	// m_rsyncCmd = m_config.customRsyncPath.trimmed();
+	// if (m_rsyncCmd.isEmpty()) m_rsyncCmd = "rsync";
+	// m_transferMgr->setRsyncCommand(m_rsyncCmd);
     
     connect(m_transferMgr, &TransferManager::taskUpdated, this, &MainWindow::refreshTaskUi);
     connect(m_transferMgr, &TransferManager::globalProgress, [this](int p, const QString& s) {
@@ -45,16 +50,22 @@ void MainWindow::setupUi() {
 
     // Tab 1: Browse Files
     // QSplitter *browseSplitter = new QSplitter(Qt::Horizontal);
-	browseSplitter = new QSplitter(Qt::Horizontal);
-    serverTree = new QTreeWidget();
-    serverTree->setHeaderLabel(tr("Servers"));
-    connect(serverTree, &QTreeWidget::itemClicked, this, &MainWindow::onTreeItemClicked);
+	// browseSplitter = new QSplitter(Qt::Horizontal);
+    // serverTree = new QTreeWidget();
+    // serverTree->setHeaderLabel(tr("Servers"));
+    // connect(serverTree, &QTreeWidget::itemClicked, this, &MainWindow::onTreeItemClicked);
 
-    QWidget *rightWidget = new QWidget();
-    QVBoxLayout *rightLayout = new QVBoxLayout(rightWidget);
+    // QWidget *rightWidget = new QWidget();
+    // QVBoxLayout *rightLayout = new QVBoxLayout(rightWidget);
+	
+	QWidget *browseWidget = new QWidget();
+    QVBoxLayout *browseLayout = new QVBoxLayout(browseWidget);
 
+	// Row 1: Main Toolbar
+	QHBoxLayout *mainToolbar = new QHBoxLayout();
+	
     // Toolbar
-    QHBoxLayout *toolbar = new QHBoxLayout();
+    // QHBoxLayout *toolbar = new QHBoxLayout();
     QPushButton *btnAdd = new QPushButton(tr("Add to Task"));
     // QPushButton *btnRefresh = new QPushButton("Refresh");
 	QPushButton *btnRefresh = new QPushButton("");
@@ -64,17 +75,56 @@ void MainWindow::setupUi() {
     activityIndicator->setFixedWidth(100);
     activityIndicator->setAlignment(Qt::AlignCenter);
     
-    breadcrumbWidget = new QWidget();
-    breadcrumbLayout = new QHBoxLayout(breadcrumbWidget);
-	breadcrumbLayout->setSpacing(0);
-    breadcrumbLayout->setContentsMargins(0,0,0,0);
+    // breadcrumbWidget = new QWidget();
+    // breadcrumbLayout = new QHBoxLayout(breadcrumbWidget);
+	// breadcrumbLayout->setSpacing(0);
+    // breadcrumbLayout->setContentsMargins(0,0,0,0);
+	currentServerLabel = new QLabel(tr("Server: -"));
+    m_breadcrumb = new BreadcrumbBar(this); // 实例化动态面包屑
     
-    toolbar->addWidget(btnAdd);
-    toolbar->addWidget(btnRefresh);
-    toolbar->addWidget(activityIndicator);
-    toolbar->addWidget(breadcrumbWidget);
-    toolbar->addStretch();
+    mainToolbar->addWidget(btnAdd);
+    mainToolbar->addWidget(btnRefresh);
+    mainToolbar->addWidget(activityIndicator);
+    // mainToolbar->addWidget(breadcrumbWidget);
+    // mainToolbar->addStretch();
+	mainToolbar->addWidget(currentServerLabel);
+	mainToolbar->addWidget(m_breadcrumb, 1);
+	
+	// Row 2: Server Bar + Breadcrumb Bar
+    // QHBoxLayout *serverToolbar = new QHBoxLayout();
+    // serverComboBox = new QComboBox();
+    // serverComboBox->setMinimumWidth(250);
+	// serverMenuBtn = new QPushButton(tr("Select Remote Path..."));
+    // serverMenuBtn->setMinimumWidth(200);
+	// serverMenuBtn->setStyleSheet("QPushButton { text-align: left; padding-left: 10px; padding-right: 10px; min-height: 24px;}");
+	// QMenu *mainServerMenu = new QMenu(this);
+    // serverMenuBtn->setMenu(mainServerMenu);
     
+
+    // serverToolbar->addWidget(new QLabel(tr("Server Path: ")));
+    // serverToolbar->addWidget(serverMenuBtn);
+    // serverToolbar->addSpacing(15);
+    // serverToolbar->addWidget(m_breadcrumb, 1); // 伸展系数设为1，占据剩余所有宽度
+    
+	browseSplitter = new QSplitter(Qt::Horizontal, this);
+	QWidget *leftWidget = new QWidget();
+    QVBoxLayout *leftLayout = new QVBoxLayout(leftWidget);
+    leftLayout->setContentsMargins(0, 0, 0, 0);
+	
+	// 初始化搜索框
+    serverSearchEdit = new QLineEdit();
+    serverSearchEdit->setPlaceholderText(tr("Search Server..."));
+    serverSearchEdit->setClearButtonEnabled(true); // 右侧显示清空小叉号
+    
+    // 初始化服务器树
+    serverTree = new QTreeWidget();
+    serverTree->setHeaderHidden(true);
+    serverTree->setMinimumWidth(200);
+	serverTree->setContextMenuPolicy(Qt::CustomContextMenu);
+
+    leftLayout->addWidget(serverSearchEdit);
+    leftLayout->addWidget(serverTree);
+	
     // File Tree View
     fileTreeView = new QTreeView();
     fileModel = new QStandardItemModel(0, 4, this);
@@ -88,25 +138,41 @@ void MainWindow::setupUi() {
     fileTreeView->setAlternatingRowColors(true);
 	fileTreeView->setSortingEnabled(true); // 开启排序功能
     fileTreeView->sortByColumn(0, Qt::AscendingOrder); // 默认按文件名升序
+	// fileTreeView->setColumnWidth(0, 250);
+	// fileTreeView->header()->resizeSection(0, 250);
 	
 	// 恢复 TreeView 列宽状态
 	if (!m_config.fileTreeState.isEmpty()) {
         fileTreeView->header()->restoreState(QByteArray::fromBase64(m_config.fileTreeState));
-    }
-    
-    connect(fileTreeView, &QTreeView::doubleClicked, this, &MainWindow::onDirDoubleClicked);
-
-    rightLayout->addLayout(toolbar);
-    rightLayout->addWidget(fileTreeView);
-
-    browseSplitter->addWidget(serverTree);
-    browseSplitter->addWidget(rightWidget);
-	if (!m_config.browseSplitterState.isEmpty()) {
-        browseSplitter->restoreState(QByteArray::fromBase64(m_config.browseSplitterState));
     } else {
-        browseSplitter->setStretchFactor(1, 3); // 默认比例
-    }
-    tabWidget->addTab(browseSplitter, tr("Browse Files"));
+		fileTreeView->header()->resizeSection(0, 300);
+	}
+    
+    // connect(fileTreeView, &QTreeView::doubleClicked, this, &MainWindow::onDirDoubleClicked);
+
+    // rightLayout->addLayout(toolbar);
+    // rightLayout->addWidget(fileTreeView);
+
+    // browseSplitter->addWidget(serverTree);
+    // browseSplitter->addWidget(rightWidget);
+	// if (!m_config.browseSplitterState.isEmpty()) {
+        // browseSplitter->restoreState(QByteArray::fromBase64(m_config.browseSplitterState));
+    // } else {
+        // browseSplitter->setStretchFactor(1, 3); // 默认比例
+    // }
+    // tabWidget->addTab(browseSplitter, tr("Browse Files"));
+	
+	browseSplitter->addWidget(leftWidget);
+    browseSplitter->addWidget(fileTreeView);
+    browseSplitter->setStretchFactor(0, 1);
+    browseSplitter->setStretchFactor(1, 3);
+	
+	browseLayout->addLayout(mainToolbar);
+    // browseLayout->addLayout(serverToolbar);
+    // browseLayout->addWidget(fileTreeView);
+	browseLayout->addWidget(browseSplitter);
+
+    tabWidget->addTab(browseWidget, tr("Browse Files"));
 
     // Tab 2: Transfer Tasks View
     taskView = new QTableView();
@@ -115,14 +181,29 @@ void MainWindow::setupUi() {
     taskView->setModel(taskModel);
 	taskView->setEditTriggers(QAbstractItemView::NoEditTriggers);
     // taskView->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-	taskView->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive); // 改为交互式调整
-    taskView->horizontalHeader()->setStretchLastSection(true); // 最后一列自适应
+	// taskView->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive); // 改为交互式调整
+    // taskView->horizontalHeader()->setStretchLastSection(true); // 最后一列自适应
+	// 列0 状态
+	taskView->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
+	taskView->horizontalHeader()->resizeSection(0, 100);
+	
+	// 列1 路径
+	taskView->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
+	
+	// 列2 进度
+	taskView->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
+	taskView->horizontalHeader()->resizeSection(2, 150);
+	
+	// 列3 动作
+	taskView->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Fixed);
+	taskView->horizontalHeader()->resizeSection(3, 100);
+	
     taskView->setSelectionMode(QAbstractItemView::NoSelection);
 	
 	// 恢复 TableView 列宽状态
-    if (!m_config.taskTableState.isEmpty()) {
-        taskView->horizontalHeader()->restoreState(QByteArray::fromBase64(m_config.taskTableState));
-    }
+    // if (!m_config.taskTableState.isEmpty()) {
+        // taskView->horizontalHeader()->restoreState(QByteArray::fromBase64(m_config.taskTableState));
+    // }
     
 	QSplitter *taskSplitter = new QSplitter(Qt::Vertical);
 	
@@ -177,6 +258,30 @@ void MainWindow::setupUi() {
         m_transferMgr->clearFinishedTasks();
         refreshTaskUi(); // 刷新 UI，清除已完成的任务行
     });
+	connect(fileTreeView, &QTreeView::doubleClicked, this, &MainWindow::onDirDoubleClicked);
+    // connect(serverComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &MainWindow::onServerChanged);
+	connect(serverTree, &QTreeWidget::itemClicked, this, &MainWindow::onTreeItemClicked);
+	connect(serverTree, &QTreeWidget::customContextMenuRequested, this, &MainWindow::showServerContextMenu);
+	connect(serverTree, &QTreeWidget::itemExpanded, this, [this](QTreeWidgetItem *item){
+        QWidget* w = serverTree->itemWidget(item, 0);
+        if (w) {
+            QPushButton* btn = w->findChild<QPushButton*>();
+            if (btn) btn->setText("-");
+        }
+    });
+
+    connect(serverTree, &QTreeWidget::itemCollapsed, this, [this](QTreeWidgetItem *item){
+        QWidget* w = serverTree->itemWidget(item, 0);
+        if (w) {
+            QPushButton* btn = w->findChild<QPushButton*>();
+            if (btn) btn->setText("+");
+        }
+    });
+    connect(serverSearchEdit, &QLineEdit::textChanged, this, &MainWindow::onServerSearchTextChanged);
+	connect(m_breadcrumb, &BreadcrumbBar::pathClicked, [this](const QString &targetPath) {
+        this->targetSubPath = targetPath;
+        this->refreshDirectory();
+    });
 
     rsyncProcess = new QProcess(this);
     connect(rsyncProcess, SIGNAL(finished(int, QProcess::ExitStatus)), this, SLOT(onRsyncFinished(int, QProcess::ExitStatus)));
@@ -197,18 +302,18 @@ void MainWindow::setUiBusy(bool busy) {
     // 1. 禁用/启用文件列表视图（这会自动禁用双击信号）
     fileTreeView->setEnabled(!busy);
 	serverTree->setEnabled(!busy);
+	serverSearchEdit->setEnabled(!busy);
+	// serverMenuBtn->setEnabled(!busy);
     
     // 2. 禁用/启用导航相关的按钮（假设你有刷新按钮、返回上级按钮等）
     // btnRefresh->setEnabled(!busy);
     // backButton->setEnabled(!busy);
-	breadcrumbWidget->setEnabled(!busy);
+	// breadcrumbWidget->setEnabled(!busy);
+	m_breadcrumb->setEnabled(!busy);
     
     // 3. 改变光标状态，给用户明确的“忙碌”反馈
-    if (busy) {
-        QApplication::setOverrideCursor(Qt::WaitCursor);
-    } else {
-        QApplication::restoreOverrideCursor();
-    }
+    if (busy) QApplication::setOverrideCursor(Qt::WaitCursor);
+    else QApplication::restoreOverrideCursor();
 }
 
 void MainWindow::openSettings() {
@@ -217,6 +322,10 @@ void MainWindow::openSettings() {
         m_config = dlg.getConfig();
         ConfigManager::saveConfig(m_config);
         loadServerTree();
+		// loadServerMenu();
+		checkRsyncVersion();
+		// m_rsyncCmd = m_config.customRsyncPath.trimmed();
+		// m_transferMgr->setRsyncCommand(m_rsyncCmd);
     }
 }
 
@@ -241,7 +350,7 @@ void MainWindow::showAboutDialog() {
     QLabel *titleLabel = new QLabel("<b>Pigeon Piper</b>");
     // QLabel *descLabel = new QLabel(tr("A professional file transfer and conversion tool..."));
 	QLabel *descLabel = new QLabel(tr(
-		"V1.0\n"
+		"V1.2.0\n"
         "A professional file transfer and conversion tool.\n\n"
         "Features:\n"
         "• Remote server file browsing\n"
@@ -314,124 +423,344 @@ void MainWindow::checkRsyncVersion() {
     m_transferMgr->setRsyncCommand(m_rsyncCmd);
 }
 
+// void MainWindow::loadServerTree() {
+    // serverTree->clear();
+    // for (const auto& srv : m_config.servers) {
+        // QTreeWidgetItem *srvItem = new QTreeWidgetItem(serverTree, {srv.host});
+        // for (const auto& path : srv.paths) {
+            // QTreeWidgetItem *pathItem = new QTreeWidgetItem(srvItem, {path.label});
+            // pathItem->setData(0, Qt::UserRole, path.path);
+        // }
+    // }
+    // serverTree->expandAll();
+// }
+
 void MainWindow::loadServerTree() {
     serverTree->clear();
+    serverSearchEdit->clear(); // 重新加载时清空搜索框
+	serverTree->setColumnCount(1);
+
+    if (m_config.servers.isEmpty()) {
+        QTreeWidgetItem *emptyItem = new QTreeWidgetItem(serverTree);
+        emptyItem->setText(0, tr("Add remote path first"));
+        emptyItem->setDisabled(true); // 禁用点击
+        return;
+    }
+
     for (const auto& srv : m_config.servers) {
-        QTreeWidgetItem *srvItem = new QTreeWidgetItem(serverTree, {srv.host});
+        if (srv.paths.isEmpty()) continue;
+
+        // 一级节点：服务器 Host
+        QTreeWidgetItem *hostItem = new QTreeWidgetItem(serverTree);
+        hostItem->setText(0, srv.host);
+        hostItem->setIcon(0, style()->standardIcon(QStyle::SP_ComputerIcon));
+        hostItem->setData(0, Qt::UserRole, "host"); // 标记为父节点
+		
+		// --- 为每个服务器行末尾添加展开/折叠按钮 ---
+        QWidget* container = new QWidget();
+        QHBoxLayout* layout = new QHBoxLayout(container);
+        layout->setContentsMargins(0, 0, 5, 0); // 右侧留一点边距
+        layout->addStretch(); // 将按钮推向最右侧
+
+        QPushButton* toggleBtn = new QPushButton();
+        toggleBtn->setFixedSize(20, 20);
+        toggleBtn->setCursor(Qt::PointingHandCursor);
+        toggleBtn->setText("+"); // 或者使用图标
+        toggleBtn->setToolTip(tr("Expand/Collapse"));
+        toggleBtn->setStyleSheet("QPushButton { border: 1px solid #ccc; border-radius: 2px; background: #f0f0f0; font-weight: bold; }");
+
+        layout->addWidget(toggleBtn);
+        serverTree->setItemWidget(hostItem, 0, container);
+
+        // 按钮点击事件：切换展开状态
+        connect(toggleBtn, &QPushButton::clicked, this, [this, hostItem, toggleBtn]() {
+            bool isExpanded = hostItem->isExpanded();
+            hostItem->setExpanded(!isExpanded);
+            toggleBtn->setText(!isExpanded ? "-" : "+");
+        });
+
+        // 二级节点：路径 Label
         for (const auto& path : srv.paths) {
-            QTreeWidgetItem *pathItem = new QTreeWidgetItem(srvItem, {path.label});
-            pathItem->setData(0, Qt::UserRole, path.path);
+            QTreeWidgetItem *pathItem = new QTreeWidgetItem(hostItem);
+            pathItem->setText(0, path.label);
+            pathItem->setIcon(0, style()->standardIcon(QStyle::SP_DirIcon));
+            
+            // 绑定核心数据到节点上，方便点击时提取
+            pathItem->setData(0, Qt::UserRole, "path"); // 标记为子节点
+            pathItem->setData(0, Qt::UserRole + 1, srv.host);
+            pathItem->setData(0, Qt::UserRole + 2, path.label);
+            pathItem->setData(0, Qt::UserRole + 3, path.path);
         }
     }
-    serverTree->expandAll();
+    
+    // 默认展开所有服务器节点
+    // serverTree->expandAll(); 
 }
 
 void MainWindow::onTreeItemClicked(QTreeWidgetItem *item, int column) {
-	Q_UNUSED(column);
-	
-	// 如果进程正在运行，直接拒绝处理
-	if (rsyncProcess->state() == QProcess::Running) {
-        return;
+    Q_UNUSED(column);
+    if (!item) return;
+
+    // 防止在 rsync 传输/加载过程中疯狂点击
+    if (rsyncProcess->state() == QProcess::Running) {
+        return; 
     }
+
+    // 检查点的是不是二级菜单（路径）
+    if (item->data(0, Qt::UserRole).toString() != "path") {
+        return; // 如果点的是一级菜单（服务器Host），什么都不做
+    }
+
+    // 从节点绑定的数据中提取信息
+    currentHost = item->data(0, Qt::UserRole + 1).toString();
+    currentLabel = item->data(0, Qt::UserRole + 2).toString();
+    currentBasePath = item->data(0, Qt::UserRole + 3).toString();
+    currentSubPath = "";
+    targetSubPath = "";
 	
-    if (item->parent()) { // Is a Path Label
-        currentHost = item->parent()->text(0);
-        currentLabel = item->text(0);
-        currentBasePath = item->data(0, Qt::UserRole).toString();
-        currentSubPath = "";
-		targetSubPath = "";
-        // updateBreadcrumbs();
-        refreshDirectory();
+	currentServerLabel->setText(tr("%1:").arg(currentHost));
+
+    refreshDirectory(); 
+}
+
+void MainWindow::onServerSearchTextChanged(const QString &text) {
+    // 遍历所有顶层节点（即服务器 Host）
+    for (int i = 0; i < serverTree->topLevelItemCount(); ++i) {
+        QTreeWidgetItem *hostItem = serverTree->topLevelItem(i);
+        
+        // 如果是“请配置路径”的提示节点，跳过
+        if (hostItem->isDisabled()) continue;
+
+        // 检查服务器名称是否包含搜索关键字（不区分大小写）
+        bool match = hostItem->text(0).contains(text, Qt::CaseInsensitive);
+        
+        // 隐藏或显示该服务器节点（隐藏父节点会自动隐藏其所有子路径）
+        hostItem->setHidden(!match);
     }
 }
 
-void MainWindow::updateBreadcrumbs() {
-    QLayoutItem *child;
-    while ((child = breadcrumbLayout->takeAt(0)) != nullptr) {
-        delete child->widget();
-        delete child;
-    }
-    breadcrumbLayout->addWidget(new QLabel(currentHost + " : "));
+void MainWindow::showServerContextMenu(const QPoint &pos) {
+    QMenu menu(this);
+	QTreeWidgetItem* curItem = serverTree->itemAt(pos);
 	
-    // QPushButton *btnLabel = new QPushButton(currentLabel);
-	// connect(btnLabel, &QPushButton::clicked, [this](){ targetSubPath = ""; refreshDirectory(); });
-    // breadcrumbLayout->addWidget(btnLabel);
-    
-    // QStringList subs = currentSubPath.split('/', QString::SkipEmptyParts);
-	// QString accum;
-    // for (const QString& sub : subs) {
-        // // breadcrumbLayout->addWidget(new QLabel(" / "));
-        // QPushButton *btnSub = new QPushButton(sub);
-		// accum += "/" + sub;
-        // QString p = accum;
-		// connect(btnSub, &QPushButton::clicked, [this, p](){ targetSubPath = p; refreshDirectory(); });
-        // breadcrumbLayout->addWidget(btnSub);
+	QTreeWidgetItem* targetHost = nullptr;
+    if (curItem) {
+        QString type = curItem->data(0, Qt::UserRole).toString();
+        if (type == "host") {
+            targetHost = curItem;
+        } else if (type == "path") {
+            targetHost = curItem->parent();
+        }
+    }
+	
+	// 1. 针对当前选中项的操作
+    // if (curItem && curItem->data(0, Qt::UserRole).toString() == "host") {
+        // QAction *expandCur = menu.addAction(tr("展开当前服务器"));
+        // QAction *collapseCur = menu.addAction(tr("折叠当前服务器"));
+        
+        // connect(expandCur, &QAction::triggered, [curItem]() { curItem->setExpanded(true); });
+        // connect(collapseCur, &QAction::triggered, [curItem]() { curItem->setExpanded(false); });
+        // menu.addSeparator();
     // }
 	
-	QStringList parts = currentSubPath.split('/', QString::SkipEmptyParts);
-	// parts.prepend(currentLabel); // 加入根标签
-	for (int i = -1; i < parts.size(); ++i) {
-		QString btnText = (i == -1) ? currentLabel : parts[i];
-        QPushButton *btn = new QPushButton(btnText);
+	if (targetHost) {
+        QString hostName = targetHost->text(0);
+        bool isExpanded = targetHost->isExpanded();
         
-		if (i == -1) {
-            // 根目录按钮图标
-			btn->setIcon(style()->standardIcon(QStyle::SP_ComputerIcon));
+        if (isExpanded) {
+            // 如果已经是展开状态，则只显示“折叠”
+            QAction *collapseCur = menu.addAction(tr("Collapse: %1").arg(hostName));
+            collapseCur->setIcon(style()->standardIcon(QStyle::SP_ArrowUp)); // 可选：添加图标
+            connect(collapseCur, &QAction::triggered, [targetHost]() { targetHost->setExpanded(false); });
+        } else {
+            // 如果是折叠状态，则只显示“展开”
+            QAction *expandCur = menu.addAction(tr("Expand: %1").arg(hostName));
+            expandCur->setIcon(style()->standardIcon(QStyle::SP_ArrowDown)); // 可选：添加图标
+            connect(expandCur, &QAction::triggered, [targetHost]() { targetHost->setExpanded(true); });
         }
-		
-        // 按钮样式
-        QString style= "QPushButton {"
-                        "  background-color: #f8f9fa;"
-                        "  border: 1px solid #dee2e6;"
-                        "  border-right: none;" // 隐藏右边框，由下一个按钮的左边框填补
-                        "  border-radius: 0px;"
-                        "  padding: 4px 12px;"
-						"  font-size: 14px;"
-                        "  min-height: 24px;"
-                        "}"
-                        "QPushButton:hover { background-color: #e9ecef; }"
-                        "QPushButton:pressed { background-color: #dee2e6; }";
-						
-        if (i == -1) {
-            // 根目录按钮样式
-            style += "QPushButton { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }";
-        } 
-
-        // 如果是最后一个按钮
-        if (i == parts.size() - 1) {
-            style += "QPushButton { font-weight: bold; border-right: 1px solid #dee2e6; border-top-right-radius: 4px; border-bottom-right-radius: 4px; }";
-        }
-        btn->setStyleSheet(style);
-
-        // 绑定点击事件等...
-        // i = -1 时 target 为 "" (根目录)
-        // i = 0 时 target 为 "/" + parts[0]
-        // i = 1 时 target 为 "/" + parts[0] + "/" + parts[1]
-        // QString tPath = (i == -1) ? "" : parts.mid(0, i + 1).join("/");
-		QString targetPath = "";
-        if (i >= 0) {
-            targetPath = "/" + parts.mid(0, i + 1).join("/");
-        }
-
-        connect(btn, &QPushButton::clicked, [this, targetPath]() {
-            this->targetSubPath = targetPath;
-            this->refreshDirectory();
-        });
-		
-        breadcrumbLayout->addWidget(btn);
+        menu.addSeparator();
     }
-    breadcrumbLayout->addStretch(); // 将按钮推向左侧
-	
+    
+//	menu->addSeparator();
+    QAction *expandAllAct = menu.addAction(tr("Expand all"));
+    QAction *collapseAllAct = menu.addAction(tr("Collapse all"));
+    
+    // 绑定展开/折叠功能
+    connect(expandAllAct, &QAction::triggered, serverTree, &QTreeWidget::expandAll);
+    connect(collapseAllAct, &QAction::triggered, serverTree, &QTreeWidget::collapseAll);
+    
+    // 在鼠标点击的当前位置弹出菜单
+    menu.exec(serverTree->viewport()->mapToGlobal(pos));
 }
+
+// void MainWindow::loadServerMenu() {
+    // QMenu *mainMenu = serverMenuBtn->menu();
+    // mainMenu->clear();
+	// QString menuScrollStyle = "QMenu { menu-scrollable: 1; max-height: 400px; }";
+    // mainMenu->setStyleSheet(menuScrollStyle);
+	
+	// if (m_config.servers.isEmpty()) {
+        // // 增加一条提示语
+        // QAction *emptyAct = mainMenu->addAction(tr("Add remote path first"));
+        // // 设置为禁用状态，这样点击不会有任何动作，且颜色会变灰
+        // emptyAct->setEnabled(false); 
+        
+        // // 同步修改按钮显示的文字，提醒用户
+        // serverMenuBtn->setText(tr("Add remote path first..."));
+        // return;
+    // }
+	
+	// if (currentHost.isEmpty()) {
+        // serverMenuBtn->setText(tr("Select Remote Path..."));
+    // }
+
+    // for (const auto& srv : m_config.servers) {
+        // if (srv.paths.isEmpty()) continue; // 如果该服务器下没有路径，跳过
+
+        // // 创建一级菜单：服务器 Host
+        // QMenu *hostMenu = mainMenu->addMenu(srv.host);
+        // hostMenu->setIcon(style()->standardIcon(QStyle::SP_ComputerIcon));
+		// hostMenu->setStyleSheet(menuScrollStyle);
+        
+        // // 创建二级菜单项：路径标签
+        // for (const auto& path : srv.paths) {
+            // QAction *act = hostMenu->addAction(path.label);
+            // act->setIcon(style()->standardIcon(QStyle::SP_DirIcon));
+            
+            // // 将关键数据打包，方便触发时读取
+            // QStringList data = {srv.host, path.label, path.path};
+            
+            // // 绑定点击事件
+            // connect(act, &QAction::triggered, this, [this, data]() {
+                // this->onServerPathSelected(data[0], data[1], data[2]);
+            // });
+        // }
+    // }
+// }
+
+// void MainWindow::onTreeItemClicked(QTreeWidgetItem *item, int column) {
+	// Q_UNUSED(column);
+	
+	// // 如果进程正在运行，直接拒绝处理
+	// if (rsyncProcess->state() == QProcess::Running) {
+        // return;
+    // }
+	
+    // if (item->parent()) { // Is a Path Label
+        // currentHost = item->parent()->text(0);
+        // currentLabel = item->text(0);
+        // currentBasePath = item->data(0, Qt::UserRole).toString();
+        // currentSubPath = "";
+		// targetSubPath = "";
+        // // updateBreadcrumbs();
+        // refreshDirectory();
+    // }
+// }
+
+// void MainWindow::onServerPathSelected(const QString& host, const QString& label, const QString& path) {
+    // if (rsyncProcess->state() == QProcess::Running) {
+        // // 如果正在传输，阻止切换
+        // return; 
+    // }
+    
+    // currentHost = host;
+    // currentLabel = label;
+    // currentBasePath = path;
+    // currentSubPath = "";
+    // targetSubPath = "";
+    
+    // // 更新按钮显示的文字，让用户知道当前选了什么
+    // // serverMenuBtn->setText(QString("%1 : %2").arg(host).arg(label));
+    // serverMenuBtn->setText(QString("%1").arg(host));
+    
+    // refreshDirectory(); // 触发刷新
+// }
+
+// void MainWindow::updateBreadcrumbs() {
+    // QLayoutItem *child;
+    // while ((child = breadcrumbLayout->takeAt(0)) != nullptr) {
+        // delete child->widget();
+        // delete child;
+    // }
+    // breadcrumbLayout->addWidget(new QLabel(currentHost + " : "));
+	
+    // // QPushButton *btnLabel = new QPushButton(currentLabel);
+	// // connect(btnLabel, &QPushButton::clicked, [this](){ targetSubPath = ""; refreshDirectory(); });
+    // // breadcrumbLayout->addWidget(btnLabel);
+    
+    // // QStringList subs = currentSubPath.split('/', QString::SkipEmptyParts);
+	// // QString accum;
+    // // for (const QString& sub : subs) {
+        // // // breadcrumbLayout->addWidget(new QLabel(" / "));
+        // // QPushButton *btnSub = new QPushButton(sub);
+		// // accum += "/" + sub;
+        // // QString p = accum;
+		// // connect(btnSub, &QPushButton::clicked, [this, p](){ targetSubPath = p; refreshDirectory(); });
+        // // breadcrumbLayout->addWidget(btnSub);
+    // // }
+	
+	// QStringList parts = currentSubPath.split('/', QString::SkipEmptyParts);
+	// // parts.prepend(currentLabel); // 加入根标签
+	// for (int i = -1; i < parts.size(); ++i) {
+		// QString btnText = (i == -1) ? currentLabel : parts[i];
+        // QPushButton *btn = new QPushButton(btnText);
+        
+		// if (i == -1) {
+            // // 根目录按钮图标
+			// btn->setIcon(style()->standardIcon(QStyle::SP_ComputerIcon));
+        // }
+		
+        // // 按钮样式
+        // QString style= "QPushButton {"
+                        // "  background-color: #f8f9fa;"
+                        // "  border: 1px solid #dee2e6;"
+                        // "  border-right: none;" // 隐藏右边框，由下一个按钮的左边框填补
+                        // "  border-radius: 0px;"
+                        // "  padding: 4px 12px;"
+						// "  font-size: 14px;"
+                        // "  min-height: 24px;"
+                        // "}"
+                        // "QPushButton:hover { background-color: #e9ecef; }"
+                        // "QPushButton:pressed { background-color: #dee2e6; }";
+						
+        // if (i == -1) {
+            // // 根目录按钮样式
+            // style += "QPushButton { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }";
+        // } 
+
+        // // 如果是最后一个按钮
+        // if (i == parts.size() - 1) {
+            // style += "QPushButton { font-weight: bold; border-right: 1px solid #dee2e6; border-top-right-radius: 4px; border-bottom-right-radius: 4px; }";
+        // }
+        // btn->setStyleSheet(style);
+
+        // // 绑定点击事件等...
+        // // i = -1 时 target 为 "" (根目录)
+        // // i = 0 时 target 为 "/" + parts[0]
+        // // i = 1 时 target 为 "/" + parts[0] + "/" + parts[1]
+        // // QString tPath = (i == -1) ? "" : parts.mid(0, i + 1).join("/");
+		// QString targetPath = "";
+        // if (i >= 0) {
+            // targetPath = "/" + parts.mid(0, i + 1).join("/");
+        // }
+
+        // connect(btn, &QPushButton::clicked, [this, targetPath]() {
+            // this->targetSubPath = targetPath;
+            // this->refreshDirectory();
+        // });
+		
+        // breadcrumbLayout->addWidget(btn);
+    // }
+    // breadcrumbLayout->addStretch(); // 将按钮推向左侧
+	
+// }
 
 // 调用rsync获取目录内容
 void MainWindow::refreshDirectory() {
     if (currentHost.isEmpty()) return;
 	
 	// 如果进程正在运行，直接拒绝处理
-	if (rsyncProcess->state() == QProcess::Running) {
-        return;
-    }
+	if (rsyncProcess->state() == QProcess::Running) return;
 	
 	setUiBusy(true);
     activityIndicator->setText(tr("Loading..."));
@@ -446,7 +775,7 @@ void MainWindow::refreshDirectory() {
     // QString fullPath = currentBasePath + currentSubPath + "/";
 	QString fullPath = currentBasePath + targetSubPath + "/";
     QStringList args;
-    args << "--timeout=5" << "-e" << "ssh -o ConnectTimeout=5"
+    args << "--timeout=5" << "-e" << "ssh -o ConnectTimeout=5 -o BatchMode=yes"
 	     // << "-lptgoD" << "--out-format=%n|%l|%M" << QString("%1:%2").arg(currentHost).arg(fullPath);
 		 // << "-av" << QString("%1:%2").arg(currentHost).arg(fullPath);
 		 << "--list-only" << QString("%1:%2").arg(currentHost).arg(fullPath);
@@ -455,7 +784,6 @@ void MainWindow::refreshDirectory() {
 
 // 获取后处理，错误/正常
 void MainWindow::onRsyncFinished(int exitCode, QProcess::ExitStatus exitStatus) {
-    // Q_UNUSED(exitCode);
 	setUiBusy(false);
 	if (exitCode != 0 || exitStatus != QProcess::NormalExit) {
         QString errOutput = rsyncProcess->readAllStandardError();
@@ -463,15 +791,14 @@ void MainWindow::onRsyncFinished(int exitCode, QProcess::ExitStatus exitStatus) 
         
         activityIndicator->setText(tr("Failed"));
         activityIndicator->setToolTip(firstLine); // 设置 Hover 显示错误第一行
-        
-        // fileModel->removeRows(0, fileModel->rowCount()); // 清空表格，防止显示旧数据
-		targetSubPath = currentSubPath;
+        targetSubPath = currentSubPath;
         return;
     }
 	
 	currentSubPath = targetSubPath;
-	updateBreadcrumbs();
-	
+	// updateBreadcrumbs();
+	m_breadcrumb->setPath(currentLabel, currentSubPath);
+		
 	activityIndicator->setText(tr("Idle"));
 	activityIndicator->setToolTip("");
     
@@ -554,8 +881,8 @@ void MainWindow::onRsyncFinished(int exitCode, QProcess::ExitStatus exitStatus) 
 void MainWindow::closeEvent(QCloseEvent *event) {
     // 捕获视图状态并转换为 Base64 保存
     m_config.fileTreeState = fileTreeView->header()->saveState().toBase64();
-    m_config.taskTableState = taskView->horizontalHeader()->saveState().toBase64();
-	m_config.browseSplitterState = browseSplitter->saveState().toBase64();
+    // m_config.taskTableState = taskView->horizontalHeader()->saveState().toBase64();
+	// m_config.browseSplitterState = browseSplitter->saveState().toBase64();
     
     // 保存配置
     ConfigManager::saveConfig(m_config);
@@ -679,7 +1006,10 @@ void MainWindow::refreshTaskUi() {
         
         if (!taskModel->item(i, 1)) taskModel->setItem(i, 1, new QStandardItem());
         // taskModel->item(i, 1)->setText(QString("%1:%2/%3").arg(tasks[i].host).arg(tasks[i].label).arg(tasks[i].fileName));
-		taskModel->item(i, 1)->setText(QString("%1:%2%3/%4").arg(tasks[i].host).arg(tasks[i].label).arg(tasks[i].localTempPath).arg(tasks[i].fileName));
+		// taskModel->item(i, 1)->setText(QString("%1:%2%3/%4").arg(tasks[i].host).arg(tasks[i].label).arg(tasks[i].localTempPath).arg(tasks[i].fileName));
+		QString itemPath = QString("%1:%2%3/%4").arg(tasks[i].host).arg(tasks[i].label).arg(tasks[i].localTempPath).arg(tasks[i].fileName);
+		taskModel->item(i, 1)->setText(itemPath);
+		taskModel->item(i, 1)->setToolTip(itemPath);
         
         // --- 插入或更新进度条 ---
         QModelIndex progIndex = taskModel->index(i, 2);

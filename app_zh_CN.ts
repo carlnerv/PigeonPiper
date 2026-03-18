@@ -4,135 +4,213 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="mainwindow.cpp" line="49"/>
         <source>Servers</source>
-        <translation>服务器</translation>
+        <translation type="vanished">服务器</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="57"/>
+        <location filename="mainwindow.cpp" line="69"/>
         <source>Add to Task</source>
         <translation>添加到任务</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="61"/>
+        <location filename="mainwindow.cpp" line="73"/>
         <source>Refresh</source>
         <translation>刷新</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="62"/>
-        <location filename="mainwindow.cpp" line="468"/>
+        <location filename="mainwindow.cpp" line="74"/>
+        <location filename="mainwindow.cpp" line="802"/>
         <source>Idle</source>
         <translation>空闲</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <source>Select Remote Path...</source>
+        <translation type="vanished">选择远程路径...</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="82"/>
+        <source>Server: -</source>
+        <translation>服务器: -</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="116"/>
+        <source>Search Server...</source>
+        <translation>查找服务器...</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>ModTime</source>
         <translation>修改时间</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="108"/>
+        <location filename="mainwindow.cpp" line="175"/>
         <source>Browse Files</source>
         <translation>浏览文件</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Status</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Path</source>
         <translation>路径</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Progress</source>
         <translation>进度</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Action</source>
         <translation>动作</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="134"/>
+        <location filename="mainwindow.cpp" line="216"/>
         <source>Start</source>
         <translation>开始</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="136"/>
+        <location filename="mainwindow.cpp" line="218"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="138"/>
+        <location filename="mainwindow.cpp" line="220"/>
         <source>Clear Finished</source>
         <translation>清除已完成</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="151"/>
+        <location filename="mainwindow.cpp" line="233"/>
         <source>Ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="142"/>
+        <location filename="mainwindow.cpp" line="352"/>
+        <source>V1.2.0
+A professional file transfer and conversion tool.
+
+Features:
+• Remote server file browsing
+• Auto format conversion and packing
+• Secure Rsync &amp; SSH integration
+require rsync&gt;=3.1.0 tar&gt;=1.26（support xz）
+MIT License
+© 2026 XeonM</source>
+        <translation>V1.2.0
+一个专业的文件传输和转换工具
+
+功能：
+• 浏览远程服务器文件
+• 自动格式转换和打包
+• 安全的Rsync和SSH集成
+需要 rsync&gt;=3.1.0 tar&gt;=1.26（支持 xz）
+MIT License
+© 2026 XeonM</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="445"/>
+        <source>Add remote path first</source>
+        <translation>请添加远程路径</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="469"/>
+        <source>Expand/Collapse</source>
+        <translation>展开/折叠</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="521"/>
+        <source>%1:</source>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="572"/>
+        <source>Collapse: %1</source>
+        <translation>折叠： %1</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="577"/>
+        <source>Expand: %1</source>
+        <translation>展开：%1</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="585"/>
+        <source>Expand all</source>
+        <translation>展开所有</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="586"/>
+        <source>Collapse all</source>
+        <translation>折叠所有</translation>
+    </message>
+    <message>
+        <source>Add remote path first...</source>
+        <translation type="vanished">请添加远程路径...</translation>
+    </message>
+    <message>
+        <source>-- Select a Remote Path --</source>
+        <translation type="vanished">-- 选择远程路径 --</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="224"/>
         <source>Archive Format:</source>
         <oldsource>Archive:</oldsource>
         <translation>压缩包格式：</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="165"/>
+        <location filename="mainwindow.cpp" line="247"/>
         <source>Transfer Tasks</source>
         <translation>传输任务</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="185"/>
-        <location filename="mainwindow.cpp" line="530"/>
+        <location filename="mainwindow.cpp" line="291"/>
+        <location filename="mainwindow.cpp" line="865"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="186"/>
+        <location filename="mainwindow.cpp" line="292"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="187"/>
+        <location filename="mainwindow.cpp" line="293"/>
         <source>Exit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="188"/>
+        <location filename="mainwindow.cpp" line="294"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="189"/>
+        <location filename="mainwindow.cpp" line="295"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="225"/>
+        <location filename="mainwindow.cpp" line="335"/>
         <source>About This Program</source>
         <translation>关于本程序</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="242"/>
         <source>V1.0
 A professional file transfer and conversion tool.
 
@@ -153,7 +231,7 @@ Features:
 require rsync&gt;=3.0.9 tar&gt;=1.26（support xz）
 MIT License
 © 2026 XeonM</oldsource>
-        <translation>V1.0
+        <translation type="vanished">V1.0
 一个专业的文件传输和转换工具
 
 功能：
@@ -185,27 +263,27 @@ MIT License
 © 2026 XeonM</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="268"/>
+        <location filename="mainwindow.cpp" line="378"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="283"/>
+        <location filename="mainwindow.cpp" line="393"/>
         <source>Environment Error</source>
         <translation>依赖环境错误</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="283"/>
+        <location filename="mainwindow.cpp" line="393"/>
         <source>Failed to check system rsync version.</source>
         <translation>无法检查系统rsync版本。</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="300"/>
+        <location filename="mainwindow.cpp" line="416"/>
         <source>Rsync Version Too Low</source>
         <translation>Rsync版本太低</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="301"/>
+        <location filename="mainwindow.cpp" line="417"/>
         <source>Detected system rsync version is %1.%2.%3.
 This software requires at least rsync 3.0.9.</source>
         <translation>检测到系统rsync版本为%1.%2.%3。
@@ -220,70 +298,70 @@ This software requires at least rsync 3.0.9.</source>
         <translation type="vanished">未能检测到系统rsync版本。请确保已安装 rsync &gt;= 3.0.9。</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="430"/>
+        <location filename="mainwindow.cpp" line="766"/>
         <source>Loading...</source>
         <translation>载入中...</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="457"/>
-        <location filename="mainwindow.cpp" line="661"/>
+        <location filename="mainwindow.cpp" line="792"/>
+        <location filename="mainwindow.cpp" line="996"/>
         <source>Failed</source>
         <translation>失败</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="483"/>
+        <location filename="mainwindow.cpp" line="817"/>
         <source>Up</source>
         <translation>上级目录</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="522"/>
+        <location filename="mainwindow.cpp" line="857"/>
         <source>Dir</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="526"/>
+        <location filename="mainwindow.cpp" line="861"/>
         <source>Link</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="641"/>
+        <location filename="mainwindow.cpp" line="976"/>
         <source>Added %1 files to the task list</source>
         <translation>已添加 %1 个文件到任务列表</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="643"/>
+        <location filename="mainwindow.cpp" line="978"/>
         <source>
 Skipped %1 duplicate files</source>
         <translation>
 跳过 %1 个重复文件</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="645"/>
+        <location filename="mainwindow.cpp" line="980"/>
         <source>Add task</source>
         <translation>添加任务</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="658"/>
+        <location filename="mainwindow.cpp" line="993"/>
         <source>Pending</source>
         <translation>待下载</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="659"/>
+        <location filename="mainwindow.cpp" line="994"/>
         <source>Downloading</source>
         <translation>下载中</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="660"/>
+        <location filename="mainwindow.cpp" line="995"/>
         <source>Converting</source>
         <translation>转换中转换</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="661"/>
+        <location filename="mainwindow.cpp" line="996"/>
         <source>Finished</source>
         <translation>已完成</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="709"/>
+        <location filename="mainwindow.cpp" line="1049"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -643,18 +721,18 @@ tar: %2</translation>
 <context>
     <name>TransferManager</name>
     <message>
-        <location filename="transfermanager.cpp" line="47"/>
+        <location filename="transfermanager.cpp" line="48"/>
         <source>Starting downloads...</source>
         <translation>开始下载...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="57"/>
+        <location filename="transfermanager.cpp" line="58"/>
         <source>Stopped</source>
         <oldsource>Stopped.</oldsource>
         <translation>已停止</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="81"/>
+        <location filename="transfermanager.cpp" line="82"/>
         <source>Ready</source>
         <translation>就绪</translation>
     </message>
@@ -663,32 +741,32 @@ tar: %2</translation>
         <translation type="vanished">转换中...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="167"/>
+        <location filename="transfermanager.cpp" line="168"/>
         <source>Packing...</source>
         <translation>打包中...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="223"/>
+        <location filename="transfermanager.cpp" line="224"/>
         <source>Finished (Archive saved locally, no upload target).</source>
         <translation>已完成（压缩包已保存至本地，无上传目标）。</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="228"/>
+        <location filename="transfermanager.cpp" line="229"/>
         <source>Uploading archive...</source>
         <translation>上传压缩包...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="313"/>
+        <location filename="transfermanager.cpp" line="318"/>
         <source>Convert Failed: </source>
         <translation>转换失败： </translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="333"/>
+        <location filename="transfermanager.cpp" line="338"/>
         <source>All Finished! Upload successful.</source>
         <translation>已完成！上传成功。</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="338"/>
+        <location filename="transfermanager.cpp" line="343"/>
         <source>Upload Failed: %1</source>
         <translation>上传失败： %1</translation>
     </message>

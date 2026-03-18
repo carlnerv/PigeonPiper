@@ -4,135 +4,213 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="mainwindow.cpp" line="49"/>
         <source>Servers</source>
-        <translation>Server</translation>
+        <translation type="vanished">Server</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="57"/>
+        <location filename="mainwindow.cpp" line="69"/>
         <source>Add to Task</source>
         <translation>Add to Task</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="61"/>
+        <location filename="mainwindow.cpp" line="73"/>
         <source>Refresh</source>
         <translation>Refresh</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="62"/>
-        <location filename="mainwindow.cpp" line="468"/>
+        <location filename="mainwindow.cpp" line="74"/>
+        <location filename="mainwindow.cpp" line="802"/>
         <source>Idle</source>
         <translation>Idle</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <source>Select Remote Path...</source>
+        <translation type="vanished">Select Remote Path...</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="82"/>
+        <source>Server: -</source>
+        <translation>Server: -</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="116"/>
+        <source>Search Server...</source>
+        <translation>Search Server...</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>Size</source>
         <translation>Size</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="80"/>
+        <location filename="mainwindow.cpp" line="131"/>
         <source>ModTime</source>
         <translation>ModTime</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="108"/>
+        <location filename="mainwindow.cpp" line="175"/>
         <source>Browse Files</source>
         <translation>Browse Files</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Path</source>
         <translation>Path</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Progress</source>
         <translation>Progress</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="113"/>
+        <location filename="mainwindow.cpp" line="180"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="134"/>
+        <location filename="mainwindow.cpp" line="216"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="136"/>
+        <location filename="mainwindow.cpp" line="218"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="138"/>
+        <location filename="mainwindow.cpp" line="220"/>
         <source>Clear Finished</source>
         <translation>Clear Finished</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="151"/>
+        <location filename="mainwindow.cpp" line="233"/>
         <source>Ready</source>
         <translation>Ready</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="142"/>
+        <location filename="mainwindow.cpp" line="352"/>
+        <source>V1.2.0
+A professional file transfer and conversion tool.
+
+Features:
+• Remote server file browsing
+• Auto format conversion and packing
+• Secure Rsync &amp; SSH integration
+require rsync&gt;=3.1.0 tar&gt;=1.26（support xz）
+MIT License
+© 2026 XeonM</source>
+        <translation>V1.2.0
+A professional file transfer and conversion tool.
+
+Features:
+• Remote server file browsing
+• Auto format conversion and packing
+• Secure Rsync &amp; SSH integration
+require rsync&gt;=3.1.0 tar&gt;=1.26（support xz）
+MIT License
+© 2026 XeonM</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="445"/>
+        <source>Add remote path first</source>
+        <translation>Add remote path first</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="469"/>
+        <source>Expand/Collapse</source>
+        <translation>Expand/Collapse</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="521"/>
+        <source>%1:</source>
+        <translation>%1:</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="572"/>
+        <source>Collapse: %1</source>
+        <translation>Collapse: %1</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="577"/>
+        <source>Expand: %1</source>
+        <translation>Expand: %1</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="585"/>
+        <source>Expand all</source>
+        <translation>Expand all</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="586"/>
+        <source>Collapse all</source>
+        <translation>Collapse all</translation>
+    </message>
+    <message>
+        <source>Add remote path first...</source>
+        <translation type="vanished">Add remote path first...</translation>
+    </message>
+    <message>
+        <source>-- Select a Remote Path --</source>
+        <translation type="vanished">-- Select a Remote Path --</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="224"/>
         <source>Archive Format:</source>
         <oldsource>Archive:</oldsource>
         <translation>Archive Format:</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="165"/>
+        <location filename="mainwindow.cpp" line="247"/>
         <source>Transfer Tasks</source>
         <translation>Transfer Tasks</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="185"/>
-        <location filename="mainwindow.cpp" line="530"/>
+        <location filename="mainwindow.cpp" line="291"/>
+        <location filename="mainwindow.cpp" line="865"/>
         <source>File</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="186"/>
+        <location filename="mainwindow.cpp" line="292"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="187"/>
+        <location filename="mainwindow.cpp" line="293"/>
         <source>Exit</source>
         <translation>Exit</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="188"/>
+        <location filename="mainwindow.cpp" line="294"/>
         <source>Help</source>
         <translation>Help</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="189"/>
+        <location filename="mainwindow.cpp" line="295"/>
         <source>About</source>
         <translation>About</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="225"/>
+        <location filename="mainwindow.cpp" line="335"/>
         <source>About This Program</source>
         <translation>About This Program</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="242"/>
         <source>V1.0
 A professional file transfer and conversion tool.
 
@@ -153,7 +231,7 @@ Features:
 require rsync&gt;=3.0.9 tar&gt;=1.26（support xz）
 MIT License
 © 2026 XeonM</oldsource>
-        <translation>V1.0
+        <translation type="vanished">V1.0
 A professional file transfer and conversion tool.
 
 Features:
@@ -185,27 +263,27 @@ MIT License
 © 2026 XeonM</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="268"/>
+        <location filename="mainwindow.cpp" line="378"/>
         <source>Close</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="283"/>
+        <location filename="mainwindow.cpp" line="393"/>
         <source>Environment Error</source>
         <translation>Environment Error</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="283"/>
+        <location filename="mainwindow.cpp" line="393"/>
         <source>Failed to check system rsync version.</source>
         <translation>Failed to check system rsync version.</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="300"/>
+        <location filename="mainwindow.cpp" line="416"/>
         <source>Rsync Version Too Low</source>
         <translation>Rsync Version Too Low</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="301"/>
+        <location filename="mainwindow.cpp" line="417"/>
         <source>Detected system rsync version is %1.%2.%3.
 This software requires at least rsync 3.0.9.</source>
         <translation>Detected system rsync version is %1.%2.%3.
@@ -220,70 +298,70 @@ This software requires at least rsync 3.0.9.</translation>
         <translation type="vanished">Could not detect system rsync version. Please ensure rsync &gt;= 3.0.9 is installed.</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="430"/>
+        <location filename="mainwindow.cpp" line="766"/>
         <source>Loading...</source>
         <translation>Loading...</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="457"/>
-        <location filename="mainwindow.cpp" line="661"/>
+        <location filename="mainwindow.cpp" line="792"/>
+        <location filename="mainwindow.cpp" line="996"/>
         <source>Failed</source>
         <translation>Failed</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="483"/>
+        <location filename="mainwindow.cpp" line="817"/>
         <source>Up</source>
         <translation>Up</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="522"/>
+        <location filename="mainwindow.cpp" line="857"/>
         <source>Dir</source>
         <translation>Dir</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="526"/>
+        <location filename="mainwindow.cpp" line="861"/>
         <source>Link</source>
         <translation>Link</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="641"/>
+        <location filename="mainwindow.cpp" line="976"/>
         <source>Added %1 files to the task list</source>
         <translation>Added %1 files to the task list</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="643"/>
+        <location filename="mainwindow.cpp" line="978"/>
         <source>
 Skipped %1 duplicate files</source>
         <translation>
 Skipped %1 duplicate files</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="645"/>
+        <location filename="mainwindow.cpp" line="980"/>
         <source>Add task</source>
         <translation>Add task</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="658"/>
+        <location filename="mainwindow.cpp" line="993"/>
         <source>Pending</source>
         <translation>Pending</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="659"/>
+        <location filename="mainwindow.cpp" line="994"/>
         <source>Downloading</source>
         <translation>Downloading</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="660"/>
+        <location filename="mainwindow.cpp" line="995"/>
         <source>Converting</source>
         <translation>Converting</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="661"/>
+        <location filename="mainwindow.cpp" line="996"/>
         <source>Finished</source>
         <translation>Finished</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="709"/>
+        <location filename="mainwindow.cpp" line="1049"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
@@ -643,18 +721,18 @@ tar: %2</translation>
 <context>
     <name>TransferManager</name>
     <message>
-        <location filename="transfermanager.cpp" line="47"/>
+        <location filename="transfermanager.cpp" line="48"/>
         <source>Starting downloads...</source>
         <translation>Starting downloads...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="57"/>
+        <location filename="transfermanager.cpp" line="58"/>
         <source>Stopped</source>
         <oldsource>Stopped.</oldsource>
         <translation>Stopped</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="81"/>
+        <location filename="transfermanager.cpp" line="82"/>
         <source>Ready</source>
         <translation>Ready</translation>
     </message>
@@ -663,32 +741,32 @@ tar: %2</translation>
         <translation type="vanished">Converting...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="167"/>
+        <location filename="transfermanager.cpp" line="168"/>
         <source>Packing...</source>
         <translation>Packing...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="223"/>
+        <location filename="transfermanager.cpp" line="224"/>
         <source>Finished (Archive saved locally, no upload target).</source>
         <translation>Finished (Archive saved locally, no upload target).</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="228"/>
+        <location filename="transfermanager.cpp" line="229"/>
         <source>Uploading archive...</source>
         <translation>Uploading archive...</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="313"/>
+        <location filename="transfermanager.cpp" line="318"/>
         <source>Convert Failed: </source>
         <translation>Convert Failed: </translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="333"/>
+        <location filename="transfermanager.cpp" line="338"/>
         <source>All Finished! Upload successful.</source>
         <translation>All Finished! Upload successful.</translation>
     </message>
     <message>
-        <location filename="transfermanager.cpp" line="338"/>
+        <location filename="transfermanager.cpp" line="343"/>
         <source>Upload Failed: %1</source>
         <translation>Upload Failed: %1</translation>
     </message>

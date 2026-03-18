@@ -27,13 +27,13 @@ struct ServerConfig {
 };
 
 struct AppConfig {
-    QString targetPath = "";
+    QString targetPath;
     QString archiveFormat = "Log_%Y%m%d_%H%M%S";
     QList<RuleConfig> rules;
     QList<ServerConfig> servers;
 	QByteArray fileTreeState;
-    QByteArray taskTableState;
-	QByteArray browseSplitterState;
+    // QByteArray taskTableState;
+	// QByteArray browseSplitterState;
 	QString language = "en";
 	QString customRsyncPath; // 自定义 rsync 路径
 };
@@ -55,6 +55,7 @@ public:
             if (global.contains("target_path")) config.targetPath = global["target_path"].toString();
             if (global.contains("archive_format")) config.archiveFormat = global["archive_format"].toString();
 			if (global.contains("language")) config.language = global["language"].toString();
+			if (global.contains("custom_rsync_path")) config.customRsyncPath = global["custom_rsync_path"].toString();
             
             QJsonArray rulesArr = root["converters"].toArray();
             for (int i = 0; i < rulesArr.size(); ++i) {
@@ -76,8 +77,8 @@ public:
             }
 			QJsonObject state = root["state"].toObject();
 			if (state.contains("fileTreeState")) config.fileTreeState = state["fileTreeState"].toString().toLatin1();
-			if (state.contains("taskTableState")) config.taskTableState = state["taskTableState"].toString().toLatin1();
-			if (state.contains("browseSplitterState")) config.browseSplitterState = state["browseSplitterState"].toString().toLatin1();
+			// if (state.contains("taskTableState")) config.taskTableState = state["taskTableState"].toString().toLatin1();
+			// if (state.contains("browseSplitterState")) config.browseSplitterState = state["browseSplitterState"].toString().toLatin1();
             file.close();
         }
         return config;
@@ -90,6 +91,7 @@ public:
         global["target_path"] = config.targetPath;
         global["archive_format"] = config.archiveFormat;
 		global["language"] = config.language;
+		global["custom_rsync_path"] = config.customRsyncPath;
         root["global"] = global;
 
         QJsonArray rulesArr;
@@ -113,8 +115,8 @@ public:
         root["servers"] = srvArr;
 		
 		state["fileTreeState"] = QString::fromLatin1(config.fileTreeState);
-        state["taskTableState"] = QString::fromLatin1(config.taskTableState);
-		state["browseSplitterState"] = QString::fromLatin1(config.browseSplitterState);
+        // state["taskTableState"] = QString::fromLatin1(config.taskTableState);
+		// state["browseSplitterState"] = QString::fromLatin1(config.browseSplitterState);
 		root["state"] = state;
 
         QFile file(getConfigPath());
